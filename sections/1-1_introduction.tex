@@ -61,8 +61,7 @@ neurons the untouched network uses $332$ and the changed one $2046$, and there
 both networks reach $0.998$~\cite{sager_grokking_2026}.
 
 Training therefore settles the share of a network that ends up doing the
-work, and it settles it through the way the error is apportioned across the
-neurons. The problem the network was set leaves that share open. This thesis
+work, through the way the error is apportioned across the neurons. The problem the network was set leaves that share open. This thesis
 measures it and what it costs, and asks what else a task leaves open in a
 trained network.
 
@@ -84,7 +83,7 @@ reassigns which answer each supports,
 and on modular multiplication no pretrained network beats training from
 scratch~\cite{sager_grokking_2026}.
 
-Machine learning has mostly assumed that the task answers the question. The
+The assumption has mostly been that the task answers the question. The
 clearest case is grokking, where a network fits its training data perfectly,
 sits at chance on held out data for thousands of epochs, and then generalises
 abruptly~\cite{power_grokking_2022}. For addition modulo a prime the
@@ -139,8 +138,8 @@ a small initialisation is itself known to leave few neurons in use, and
 \cref{chap:grokking} checks that the effect it reports survives across a range
 of initialisation scales.
 
-The term credit assignment needs a gloss here, because the thesis is examined
-where it usually means how an error signal reaches a synapse. The
+Credit assignment usually means how an error signal reaches a synapse, and
+this thesis is examined where that is the standard sense. The
 condition \cref{chap:grokking} derives compares the credit a neuron receives
 against the part of its own update that does not come from the gradient. All
 three such terms the chapter unifies are supplied by the optimizer: a weight
@@ -223,9 +222,8 @@ intervention lifts it to $0.91$, a gap the paper's own limitations say the
 condition does not explain.
 
 Three of the four prices named so far follow from what the measure counts.
-The fourth comes from somewhere else. A concentrated
-network reaches a new task faster by recruiting the neurons it had left idle,
-and the idle capacity does the work there.
+The fourth does not. A concentrated
+network reaches a new task faster by recruiting the neurons it had left idle.
 
 
 % ─────────────────────────────────────────────────────────────────────────────
@@ -312,7 +310,7 @@ drawings, and the chapter is offered as a proposal.
     achieve without training it, and where does it stop? (\cref{chap:cna})
 \end{enumerate}
 
-Question $6$ is the one question that two chapters bear on. It required no
+Question $6$ is the only one that two chapters bear on. It required no
 experiments, since it applies the method of one chapter to the measure of
 another.
 
@@ -361,7 +359,7 @@ another.
     on the measure of another.
 \end{itemize}
 
-A cumulative thesis invites the question of what is left if its lead paper is
+A cumulative thesis should say what is left if its lead paper is
 removed. The claim about circuits would go with it, since that chapter carries
 the evidence for it. Four things would remain: an independent structural
 result about attention weights in models at scale, a methodological correction

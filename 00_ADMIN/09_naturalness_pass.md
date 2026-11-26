@@ -916,3 +916,328 @@ fell next to each other.
 
 **Reason:** "Establishes" is on Section 3.7's list, and Section 3.6 excludes the thesis arguing.
 
+
+---
+
+# Second naturalness pass, 2026-11-26
+
+Run on the committed result of the first pass, at the author's request, on the
+same terms: thesis owned prose only, wording and construction only, nothing
+scientific changed.
+
+$29$ sentences changed across $11$ files, net $-54$ words. The first pass
+changed $152$ and removed $192$, so this one is about a fifth of its size.
+That is the expected shape. A second pass over already revised prose either
+finds a small residue or it is restyling approved text, which Section 3.1 of
+`CLAUDE.md` forbids, so the gain in sentence count is the wrong thing to
+maximise here.
+
+Every file was read in full before anything was changed, and most of what was
+read was left alone. The passages deliberately not touched include the verdict
+first topic sentences that Section 3.8 asks for, the counted enumerations
+where the items follow immediately, and the three "the advantage is narrow"
+sentences in the abstract, the introduction and the conclusion, which are the
+same honest verdict stated once in each of three documents that are read apart
+from one another.
+
+## What this pass found that the first did not
+
+Four things, in order of how many instances each had.
+
+1. **Personified abstractions, four instances.** Section 3.6 allows an agent,
+   a model, a rule or an optimizer to act, and excludes a task, a benchmark,
+   a measure, the field and the literature. The first pass caught "the loss
+   never sees". This one caught "Machine learning has mostly assumed", "The
+   literature read the concentrated solutions it found", "Several fields have
+   found that a trivial baseline matches their headline results", and "in each
+   case the field answered with a protocol". A grep for the pattern across all
+   thesis owned files now returns nothing.
+
+2. **Sentences carrying more clauses than one idea, four instances.** The
+   longest was $51$ words in the conclusion, chaining four clauses with
+   "and ... so ... and". Section 3.2 asks for one idea per sentence at about
+   twenty words. These were split rather than trimmed, because each held two
+   findings.
+
+3. **Announcements that survived the first sweep, four instances.** "Two
+   results matter here", "The fourth comes from somewhere else", "The term
+   credit assignment needs a gloss here", "The natural next question is". The
+   first pass removed $19$ of these and the pattern is the one most likely to
+   be reintroduced by any later edit, so it is worth a grep before each commit.
+
+4. **References that do not resolve, three instances.** These are the ones
+   worth the pass on their own, because each is an error rather than a matter
+   of style. "So a probe stands in for one" had no antecedent for "one", the
+   subject of the sentence before it being a negative. "The question came from
+   there" pointed across a sentence boundary at the survey. And "The second
+   result is the one the thesis uses" counted from "Two results matter here",
+   but the result it then described was the second half of the first result,
+   not the second result. Removing the announcement exposed the miscount.
+
+## Verification
+
+Per file, against the commit this pass started from: the sets of `$...$`
+tokens, `\cite` keys, `\label`, `\ref` and `\cref` names, numeric tokens and
+heading texts are all identical. No number, citation, label or heading moved.
+
+Build: $231$ pages, zero LaTeX errors, zero duplicate labels, zero missing
+bibliography keys, zero overfull hboxes, nothing printed on top of anything
+else, one `??` which is the known upstream attention label. `check_prose.py`
+reports zero hard findings and $21$ soft, unchanged. `check_imports.py`
+reports zero errors. `git status --porcelain -- imported_papers/` returns
+nothing.
+
+## Still open for the author
+
+Unchanged from the first pass, and none of them is a wording question.
+
+1. **The contradiction in `sec:disc_levels`.** The section says the objective
+   settles whether attention weights stay symmetric, and then, two sentences
+   later, that "the objective settles none of them directly". Reading the
+   paragraph, the second sentence looks as though it wants the word *task*
+   rather than *objective*, which would agree with the section heading and
+   with the sentence after it. That is a change of claim, not of wording, so
+   it was left alone in both passes.
+
+2. **"So they sit on different scales"** in `4-1_grokking.tex`, on Lion and
+   the chapter's credit equalisation. What "scales" means here is not
+   recoverable from the chapter.
+
+3. **The survey's contribution statement** in `3-1_acu_survey.tex` is in a
+   more bureaucratic register than the other four and one reviewer read two of
+   its sentences as advocacy. It is a claim about who did what, so it stays the
+   author's.
+
+## The changes
+
+**1. `0-1_abstract_en.tex`**
+
+**Original:** A survey cannot explain those two, because it never holds a task fixed and varies how a network is trained, and because a success rate cannot separate
+
+**Revised:** A survey cannot explain those two, because it never holds a task fixed while varying how a network is trained, and because a success rate cannot separate
+
+**Reason:** "never holds ... and varies" momentarily parses as "never holds and never varies". The intended reading is a single comparison the survey does not run.
+
+**2. `1-1_introduction.tex`**
+
+**Original:** work, and it settles it through the way the error is apportioned across the neurons.
+
+**Revised:** work, through the way the error is apportioned across the neurons.
+
+**Reason:** The clause repeats "settles it" to no purpose. Saying it once and keeping the mechanism is shorter and no weaker.
+
+**3. `1-1_introduction.tex`**
+
+**Original:** Machine learning has mostly assumed that the task answers the question. The
+
+**Revised:** The assumption has mostly been that the task answers the question. The
+
+**Reason:** Section 3.6 excludes a field from assuming anything. The assumption is real and is stated without an agent, since the actor does not matter.
+
+**4. `1-1_introduction.tex`**
+
+**Original:** The term credit assignment needs a gloss here, because the thesis is examined where it usually means how an error signal reaches a synapse. The
+
+**Revised:** Credit assignment usually means how an error signal reaches a synapse, and this thesis is examined where that is the standard sense. The
+
+**Reason:** The sentence announced that a gloss was coming instead of giving it. The gloss now arrives first.
+
+**5. `1-1_introduction.tex`**
+
+**Original:** The fourth comes from somewhere else. A concentrated network reaches a new task faster by recruiting the neurons it had left idle, and the idle capacity does the work there.
+
+**Revised:** The fourth does not. A concentrated network reaches a new task faster by recruiting the neurons it had left idle.
+
+**Reason:** "Comes from somewhere else" is an announcement with no content, and the closing clause restates the sentence before it.
+
+**6. `1-1_introduction.tex`**
+
+**Original:** Question $6$ is the one question that two chapters bear on.
+
+**Revised:** Question $6$ is the only one that two chapters bear on.
+
+**Reason:** "The one question that" is an emphasis construction where "the only one" says the same thing.
+
+**7. `1-1_introduction.tex`**
+
+**Original:** A cumulative thesis invites the question of what is left if its lead paper is removed.
+
+**Revised:** A cumulative thesis should say what is left if its lead paper is removed.
+
+**Reason:** "Invites the question" is a rhetorical question in disguise, which Section 3.3 excludes. The obligation is the real point.
+
+**8. `2-1_related_work.tex`**
+
+**Original:** wrong quantity. Several fields have found that a trivial baseline matches their headline results once it is run~\cite{ferraridacrema_really_2019, musgrave_metric_2020, lin_neural_2019}, and in each case the field answered with a protocol~\cite{henderson_deep_2018}.
+
+**Revised:** wrong quantity. A trivial baseline has turned out to match the headline results in several fields once it is run~\cite{ferraridacrema_really_2019, musgrave_metric_2020, lin_neural_2019}, and each time the answer was a protocol~\cite{henderson_deep_2018}.
+
+**Reason:** Section 3.6 excludes a field from finding or answering. The finding and the protocols are real and are stated without an agent.
+
+**9. `2-1_related_work.tex`**
+
+**Original:** in relations, and they stopped short of scaling to the inputs that convolutional networks handle routinely.
+
+**Revised:** in relations. They have not scaled to the inputs that convolutional networks handle routinely.
+
+**Reason:** The clause chains a present tense claim to a past tense one with "and", which reads as a concession tacked on. Two sentences, one tense each.
+
+**10. `3-1_acu_survey.tex`**
+
+**Original:** builds. The remaining one, planning over many steps, does not fit either side, for a reason given below. None of the other four is this thesis's subject.
+
+**Revised:** builds. The remaining one, planning over many steps, does not fit either side. None of the other four is this thesis's subject.
+
+**Reason:** "For a reason given below" is a roadmap pointer, which Section 3.8 excludes. The reason arrives three paragraphs later under its own heading.
+
+**11. `3-1_acu_survey.tex`**
+
+**Original:** the argument rests on it. The question came from there.
+
+**Revised:** the argument rests on it. The question came from the survey.
+
+**Reason:** "From there" has no clear antecedent across a sentence boundary. Naming the survey removes the ambiguity.
+
+**12. `3-2_further_contributions.tex`**
+
+**Original:** previous chapter names. One supplies structure from outside the data and measures what it buys, and one holds its knowledge outside the weights altogether.
+
+**Revised:** previous chapter names. One supplies structure from outside the data and measures the gain, and one holds its knowledge outside the weights altogether.
+
+**Reason:** "What it buys" is an idiom from general prose where "the gain" is the plain noun, and the same verb is under review in the section heading.
+
+**13. `3-2_further_contributions.tex`**
+
+**Original:** Two results matter here. Quantisation reduces the memory a model needs by a large factor.
+
+**Revised:** Quantisation reduces the memory a model needs by a large factor.
+
+**Reason:** An announcement of a count before the count is delivered, which is the most common pattern of the first pass.
+
+**14. `3-2_further_contributions.tex`**
+
+**Original:** The second result is the one the thesis uses.
+
+**Revised:** The quality cost is the one the thesis uses.
+
+**Reason:** With the count gone the ordinal had nothing to refer to, and it already pointed at the second half of the first result rather than at the second result. Naming the result removes an error of reference.
+
+**15. `4-1_grokking.tex`**
+
+**Original:** This chapter is where the thesis makes its case, and no later chapter makes it again.
+
+**Revised:** The thesis makes its case here, and no later chapter makes it again.
+
+**Reason:** "This chapter is where" is a pseudo-cleft, Section 3.4 pattern 2.
+
+**16. `4-2_attention.tex`**
+
+**Original:** found that the rule sets how much of a network carries the computation. The natural next question is whether that is a peculiarity of the one component
+
+**Revised:** found that the rule sets how much of a network carries the computation. The next question is whether that is a peculiarity of the one component
+
+**Reason:** "The natural next question" presents the question as inevitable rather than as chosen.
+
+**17. `4-2_attention.tex`**
+
+**Original:** The chapter contributes one claim to the thesis argument. It shows that a second component of the training setup leaves its own structure in the weights, which makes the previous chapter's finding an instance of a general pattern.
+
+**Revised:** The chapter contributes one claim to the thesis argument. A second component of the training setup leaves its own structure in the weights, and that makes the previous chapter's finding an instance of a general pattern.
+
+**Reason:** "It shows that" wraps the claim in a reporting verb, and ", which makes" is the tacked on gloss of Section 3.4.
+
+**18. `4-2_attention.tex`**
+
+**Original:** Two components of the training setup now each leave a structure behind.
+
+**Revised:** Two components of the training setup each leave a structure behind.
+
+**Reason:** "Now each leave" reads as a stumble. The sentence sits at the end of the chapter, so "now" adds nothing.
+
+**19. `5-1_bounded.tex`**
+
+**Original:** forward in its own latent space, and never reconstructs an observation. There is nothing directly interpretable in that space, so a probe stands in for one.
+
+**Revised:** forward in its own latent space, and never reconstructs an observation. Nothing in that space is directly interpretable, so a probe stands in.
+
+**Reason:** "A probe stands in for one" has no antecedent for "one". The subject was the negative "nothing directly interpretable".
+
+**20. `5-1_bounded.tex`**
+
+**Original:** chapter takes up a property that training leaves open and that something else then settles, which is the thesis's subject on a third object. It also
+
+**Revised:** chapter takes up a property that training leaves open and that something else then settles. That is the thesis's subject, here on a third object. It also
+
+**Reason:** A tacked on ", which is ..." gloss carrying the sentence's main claim.
+
+**21. `6-1_cna.tex`**
+
+**Original:** other. The submission dates in the two publication boxes show why. The manuscript below
+
+**Revised:** other, as the submission dates in the two publication boxes show. The manuscript below
+
+**Reason:** "Show why" promises a reason where the dates show that something is possible, not why it happened.
+
+**22. `6-1_cna.tex`**
+
+**Original:** neurons hold it there, support is structural. The chapter demonstrates three consequences.
+
+**Revised:** neurons hold it there, support is structural. The chapter shows three consequences.
+
+**Reason:** "Demonstrates" is a verb larger than the evidence under Section 3.7 and a word Section 3.2 replaces with "show".
+
+**23. `7-1_discussion.tex`**
+
+**Original:** overstate it. The literature read the concentrated solutions it found as what the task offers, and did so on evidence from networks that were all trained the same way.
+
+**Revised:** overstate it. The concentrated solutions that were found were read as what the task offers, on evidence from networks that were all trained the same way.
+
+**Reason:** Section 3.6 excludes the literature from reading anything, and "and did so on" is an awkward way to attach the evidence.
+
+**24. `7-1_discussion.tex`**
+
+**Original:** One check asks how much the reported quantity carries beyond a measure immune to the free direction, and that is the expensive one. Measures tied to the
+
+**Revised:** The expensive check asks how much the reported quantity carries beyond a measure immune to the free direction. Measures tied to the
+
+**Reason:** The label arrived as a gloss tacked to the end of the sentence. Putting it in the subject says the same thing in seven fewer words.
+
+**25. `7-1_discussion.tex`**
+
+**Original:** is small relative to a non gradient term of its update, survives that change, while the claim that the condition explains what is left fails. Its other two terms dominate only where the decay reaches a network's
+
+**Revised:** is small relative to a non gradient term of its update, survives that change. The claim that the condition explains what is left does not. Its other two terms dominate only where the decay reaches a network's
+
+**Reason:** A thirty word sentence carrying a claim and its negation. The negation is a separate finding and gets its own sentence.
+
+**26. `7-1_discussion.tex`**
+
+**Original:** Finally, no single measurement runs across the chapters.
+
+**Revised:** No single measurement runs across the chapters.
+
+**Reason:** "Finally" as an opener stands in for the position of the paragraph, which already says it is last.
+
+**27. `7-1_discussion.tex`**
+
+**Original:** The question this thesis asks has an older form in neuroscience, where it is asked of populations of cells and not of a trained layer, and where the participation ratio used here comes from.
+
+**Revised:** The question this thesis asks has an older form in neuroscience, asked of populations of cells rather than of a trained layer. The participation ratio used here comes from that literature.
+
+**Reason:** Two "where" clauses chained off one main clause, which is the two deep relative clause of Section 3.4.
+
+**28. `7-1_discussion.tex`**
+
+**Original:** The nearer prospect is the one \cref{chap:cna} opens.
+
+**Revised:** \Cref{chap:cna} opens the nearer prospect.
+
+**Reason:** "The nearer prospect is the one X opens" is a pseudo-cleft around a plain transitive sentence.
+
+**29. `7-2_conclusion.tex`**
+
+**Original:** the answer in part. The two measures anchored in what the network computes put the untouched case lower than the structural one does, and all three rise together under credit equalisation, so the direction of the central result survives the check and the level reported by the structural measure is the largest of the three.
+
+**Revised:** the answer in part. The two measures anchored in what the network computes put the untouched case lower than the structural one does, and all three rise together under credit equalisation. The direction of the central result survives the check, and the level reported by the structural measure is the largest of the three.
+
+**Reason:** A forty eight word sentence chaining four clauses with "and ... so ... and". The check and its verdict are two statements.

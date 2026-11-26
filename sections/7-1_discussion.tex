@@ -25,9 +25,8 @@ task. The same algorithm is implemented by about $154$ neurons or by about
 $254$ at width $256$, depending on the rule that trained the network.
 
 Nobody had claimed otherwise, and presenting this as a refutation would
-overstate it. The literature read the concentrated solutions it found as what
-the task offers, and did so on evidence from networks that were all trained
-the same way. The comparison that would have settled it had not been run.
+overstate it. The concentrated solutions that were found were read as what the
+task offers, on evidence from networks that were all trained the same way. The comparison that would have settled it had not been run.
 
 The separation is not peculiar to neurons. \Cref{chap:attention} holds the
 credit assignment algorithm fixed and varies the objective, and finds that the
@@ -63,8 +62,8 @@ Of the four checks, one does not transfer. The support check asks whether a
 prediction's direction lies among the directions the encoder produces, and
 there is no analogue for a weight norm. The other three do.
 
-One check asks how much the reported quantity carries beyond a measure
-immune to the free direction, and that is the expensive one. Measures tied to the
+The expensive check asks how much the reported quantity carries beyond a
+measure immune to the free direction. Measures tied to the
 computation, which weight a neuron by what it contributes on real inputs or by
 what is lost when it is removed, place the untouched network at about $0.34$
 and $0.42$ where the structural measure places it at about $0.60$. Under the intervention they rise to about $0.81$ and $0.80$. The check
@@ -150,8 +149,8 @@ moved away from. Adding an L2 penalty to the gradient before an adaptive
 optimizer produces the concentration most directly, and under decoupled weight
 decay the untouched reference already spreads its computation across most of
 the settings that chapter measures. The general claim, that a neuron drops out when its credit
-is small relative to a non gradient term of its update, survives that change,
-while the claim that the condition explains what is left fails. Its other two terms dominate only where the decay reaches a network's
+is small relative to a non gradient term of its update, survives that change.
+The claim that the condition explains what is left does not. Its other two terms dominate only where the decay reaches a network's
 normalisation parameters, and where it does not the untouched network still
 moves from $0.82$ to $0.91$ under the intervention. The paper's own
 limitations concede that the condition does not account for it. The headline numbers
@@ -182,7 +181,7 @@ demonstrations are on line drawings, it defines no dynamics over a
 representation, and the code behind it no longer runs, so the measurements
 that would connect it to \cref{chap:grokking} cannot now be made.
 
-Finally, no single measurement runs across the chapters. Two were planned, participation over the attention
+No single measurement runs across the chapters. Two were planned, participation over the attention
 weights of pretrained models and neuron deletion on the nets of
 \cref{chap:cna}, and neither was made. The second cannot be made now, because
 the code no longer runs. The first remains possible, on models anyone can download, and it was not
@@ -195,14 +194,14 @@ shared measurement.
 \label{sec:disc_outlook}
 % ─────────────────────────────────────────────────────────────────────────────
 
-The question this thesis asks has an older form in neuroscience, where it is
-asked of populations of cells and not of a trained layer, and where the
-participation ratio used here comes from. The analogy is limited in the three
+The question this thesis asks has an older form in neuroscience, asked of
+populations of cells rather than of a trained layer. The participation ratio
+used here comes from that literature. The analogy is limited in the three
 respects \cref{sec:bg_sparsedistributed} names. Where learning is local and no
 global error is propagated, nothing plays the role that credit assignment
 plays here, and the question of what does play it is open.
 
-The nearer prospect is the one \cref{chap:cna} opens. A representation in
+\Cref{chap:cna} opens the nearer prospect. A representation in
 which the parts of a pattern are explicit and support one another is close to
 what an agent needs as the state of a model of its environment, which is the
 third of the gaps \cref{chap:acu} identifies. To serve that purpose it would

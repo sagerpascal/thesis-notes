@@ -240,6 +240,28 @@ abstract circumlocution where the plain noun exists ($15$). The pass also
 found six uses of "establishes", which Section 3.7 lists as a verb larger than
 the evidence, so that word is worth a grep of its own.
 
+A third pass of 2026-11-26, which the log records as the second naturalness
+pass, changed $29$ sentences and removed $54$ words,
+which is the right size for a second look at prose that has already been
+swept: past that, a pass stops removing artefacts and starts restyling
+approved text, which Section 3.1 forbids. Three of its four findings repeat
+earlier categories at low count. The fourth is new and is the one worth a
+standing check. Section 3.6 is broken in the places a word list does not
+reach, by a field or a literature that assumes, reads, finds or answers, and
+the breaches hide across a line break, so the grep has to join the lines
+first:
+
+```bash
+for f in main.tex sections/*.tex; do grep -v '^\s*%' $f | tr '\n' ' ' | \
+  grep -onE '(the (field|literature|community)|[Mm]achine learning|several fields) [a-z ]{0,12}(assumed|decided|chose|believes|found|read|argues|wants|demands|answered)'; done
+```
+
+That pass also found three references that do not resolve, each exposed by
+removing the sentence that announced a count: a "one" whose antecedent was a
+negative, a "there" pointing across a sentence boundary, and an ordinal
+counting from an announcement that had miscounted its own list. An
+announcement is worth removing for that reason alone.
+
 ### 3.5 Terms and definitions
 
 - Definition first, then the name. Write "the group of parameters that shares

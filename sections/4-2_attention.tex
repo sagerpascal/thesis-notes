@@ -30,7 +30,7 @@ Benjamin F. Grewe; supervision by Thilo Stadelmann and Benjamin F. Grewe.
 
 \Cref{chap:grokking} varied the learning rule with everything else fixed and
 found that the rule sets how much of a network carries the computation. The
-natural next question is whether that is a peculiarity of the one component
+next question is whether that is a peculiarity of the one component
 that was varied, or whether other components of the training setup also leave
 structure of their own in a trained network. This chapter answers that for a
 second component, on a different object and at a scale the previous setting
@@ -45,9 +45,9 @@ on the embeddings. The structure in question is whether that form stays close
 to symmetric, or whether it becomes directional, meaning that its columns of
 high norm come to outnumber its rows of high norm.
 
-The chapter contributes one claim to the thesis argument. It shows that a second component of the training
-setup leaves its own structure in the weights, which makes the previous
-chapter's finding an instance of a general pattern. The circuit itself goes
+The chapter contributes one claim to the thesis argument. A second component
+of the training setup leaves its own structure in the weights, and that makes
+the previous chapter's finding an instance of a general pattern. The circuit itself goes
 unmeasured here. No participation ratio over neurons is computed, the object
 is a weight matrix where \cref{chap:grokking} takes a layer, and the property
 measured is an asymmetry between the rows and the columns of that matrix,
@@ -124,7 +124,7 @@ $35\%$, $20\%$ and no gain. The paper runs no matching comparison on
 decoders, so whether the same initialisation would help or hurt there is
 untested.
 
-Two components of the training setup now each leave a structure behind.
+Two components of the training setup each leave a structure behind.
 The learning rule settles how much of a layer carries a computation, and the
 objective settles whether a query key product stays symmetric. The task leaves
 both open.
