@@ -2,7 +2,8 @@
 
 Two open questions about how the imported papers' figures and tables are
 presented, with the measurements behind them and a recommended mechanism for
-each. Written 2026-09-07. Nothing here is implemented yet.
+each. Written 2026-09-07. Both are implemented as of 2026-11-16, and the
+sections below record what was chosen and what was measured.
 
 ## 1. The list of figures and the list of tables
 
