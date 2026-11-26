@@ -16,13 +16,41 @@
 % Every number that appears beside the headline result appears with its price
 % and its scope. The accuracy cost and the width dependence are not footnotes.
 %
+% OPENING, 2026-11-17. The chapter opened on the measurement itself, which
+% 07_writing_plan.md chose deliberately after a critique rejected a story
+% first opening that leaned on sparse against distributed coding. The author
+% read the rendered chapter and judged that it does not read as an
+% introduction. Three paragraphs of build up now come first, and they carry
+% the task against procedure question rather than the coding framing, so the
+% reason the earlier opening was rejected still holds. The measurement
+% paragraph and its numbers are unchanged.
+%
 % RHYTHM PASS, 2026-11-16. The file had acquired a voice: a long sentence
 % followed by a short one that negated it, pseudo-clefts ("What survives
 % is..."), paragraphs opening on "And", and five sentences in a row beginning
 % "There is". Those are taken out here. Where a contrast is load bearing it
 % stays, stated once and without a foil tacked to the end of the sentence.
 
-A network trained to add two numbers modulo a prime, with $256$ neurons in its
+A trained network is usually read as a record of its task. The features it
+builds and the way it arranges them are taken to be what the problem
+required, so a second network trained on the same problem should arrive at
+much the same solution. That reading supports the comparison of
+representations across models, the reuse of a trained network on a new
+problem, and the expectation that what is learned by taking one network apart
+carries to the next one.
+
+A task is only part of what produces a network. The architecture, the
+initialisation, the objective and the rule that decides how an error is
+apportioned across the parameters all contribute to the solution training
+arrives at. Almost all of the evidence for that reading comes from networks
+that differ in the task and share the rest, with the rule held fixed at
+backpropagation under an adaptive optimizer. A comparison of that kind leaves
+the task and the procedure entangled.
+
+Holding the task fixed and varying the rule separates them. The property
+followed here is how much of a layer carries the computation, counted in a
+setting where the solution is known neuron by neuron. A network trained to
+add two numbers modulo a prime, with $256$ neurons in its
 first hidden layer, reaches a test accuracy of $0.998$ and carries the
 computation on about $154$ of them, while the rest of the layer contributes
 almost nothing. Changing one thing in how the network is trained, namely what the update
@@ -72,7 +100,7 @@ backpropagation under an adaptive update rule. That is one procedure among
 many, so the evidence cannot separate what the task requires from what the
 procedure produces.
 
-The object measured throughout needs a name. The set of neurons that carry a
+The set of neurons that carry a
 computation, counted as the participation ratio of a layer's outgoing weight
 norms, is what this thesis calls the solution's \emph{circuit}. For a
 layer of $n$ units, the participation ratio of the outgoing weight norms runs
@@ -80,34 +108,33 @@ from $1/n$, when one unit carries everything, to $1$, when all of them
 contribute equally, so it reads as the fraction of the layer in use.
 Multiplied by $n$ it reads as a count of units, which \cref{chap:grokking}
 calls the effective neuron count. This thesis uses both and says each time
-which it means. The word carries two qualifications. It is narrower here than
+which it means. The word is narrower here than
 in mechanistic interpretability, where a circuit means a subgraph of
 components. The measure behind it is borrowed from the neuroscience literature
-on how far a representation spreads over a population, a borrowing that
-\cref{sec:bg_sparsedistributed} states along with the three respects in which
+on how far a representation spreads over a population, and
+\cref{sec:bg_sparsedistributed} gives the three respects in which
 the analogy fails.
 
 Training a network involves a set of choices, and this thesis varies them one
-at a time, so they are worth separating. First come the target function and
-the data drawn from it, then the loss written to get the network there, then
+at a time. First come the target function and
+the data drawn from it, then the loss used to train it, then
 the architecture and the width. Next is the computation that assigns each
 weight its share of the error at the output, the \emph{credit assignment
 algorithm}, of which backpropagation is one. After it comes the procedure that
 turns those shares into a change of the weights, such as stochastic gradient
-descent or Adam, which is the \emph{optimizer}. The pair of the last two is
+descent or Adam, which is the \emph{optimizer}. The two together are
 the \emph{learning rule}. Last is the scale at which the weights start.
 
 Each results chapter holds most of that list fixed and moves one entry.
 \Cref{chap:grokking} fixes the target function, the data, the architecture and
 the width, and varies the learning rule. \Cref{chap:attention} fixes
-backpropagation and varies the loss, which in a decoder is realised partly by
-a mask over which positions may attend to which, so the architecture moves
-with it, which that chapter states. \Cref{chap:bounded} varies nothing in
+backpropagation and varies the loss. In a decoder the loss is realised partly
+by a mask over which positions may attend to which, so the architecture moves
+with it, as that chapter says. \Cref{chap:bounded} varies nothing in
 training and asks instead whether the measurement applied afterwards reports
 what it claims. \Cref{chap:cna} gives up the list and fixes the structure in
-the architecture. Two entries are held fixed throughout and are not varied by
-any chapter: the loss, except where \cref{chap:attention} varies it, and the
-scale at which the weights start. The second is not a neutral omission, since
+the architecture. Two entries are held fixed throughout: the loss, except where \cref{chap:attention} varies it, and the
+scale at which the weights start. The second matters, because
 a small initialisation is itself known to leave few neurons in use, and
 \cref{chap:grokking} checks that the effect it reports survives across a range
 of initialisation scales.
@@ -120,7 +147,7 @@ three such terms the chapter unifies are supplied by the optimizer: a weight
 decay term added to the gradient, the numerical floor in an adaptive method's
 denominator, and the decay of a trainable gain. The quantity the condition is
 about is therefore set jointly by the backward pass and by whatever the
-optimizer shares a normaliser over, and an account that gives credit
+optimizer shares a normaliser over. An account that gives credit
 assignment to the backward pass alone cannot state the condition. Using the
 term this way has a cost. Of the rules compared in
 \cref{chap:grokking}, only deep feedback control assigns credit by something
@@ -128,22 +155,21 @@ other than backpropagation. Feedback alignment, its
 direct form and sign based descent do not generalise on the task and are
 excluded. Everything else that is varied is an optimizer.
 
-That single case carries more weight than its count suggests. Deep feedback control
+Deep feedback control
 delivers credit that is already nearly equal across neurons, and it reaches a
 distributed circuit, about $235$ of $256$ neurons at nearly perfect test
 accuracy, with no intervention and with no per neuron normaliser in the
 optimizer. The claim of this thesis therefore holds for a rule the thesis
-author had no hand in writing.
+author did not design.
 
 The question began somewhere else, with agents for computer use, systems
 that carry out tasks on a computer or a phone from an instruction
 in natural language, by controlling software through clicks, keystrokes and
 gestures. A survey of $87$ such agents and $33$ datasets finds six gaps that
-recur across the field~\cite{sager_survey_2026}. Three concern how the field
-measures what it builds and the conditions it builds for, and one, planning
+recur across the field~\cite{sager_survey_2026}. Three concern evaluation and deployment, and one, planning
 over many steps, the survey places partly in the model and partly in an
 environment whose dynamics are unknown. Two concern what training produced,
-which is where this thesis starts, and \cref{chap:acu} gives the sort in
+which is where this thesis starts, and \cref{chap:acu} sets all six out in
 full. \Cref{chap:further} summarises four further papers. The first sharpens
 the first of those two gaps. The second shows that a score can miss what it is
 taken to stand for, the third supplies structure from outside the data, and
@@ -155,10 +181,10 @@ the fourth holds its knowledge outside the weights altogether.
 \label{sec:intro_rule}
 % ─────────────────────────────────────────────────────────────────────────────
 
-Modular addition earns the detailed work because it is one of the few settings
-where the answer can be read off a trained network directly. The algorithm is
-known, so counting how many neurons implement it measures something whose
-meaning is not in doubt, and the network is small enough that every neuron can
+The detailed work goes into modular addition because it is one of the few
+settings where the answer can be read off a trained network directly. The algorithm is
+known, so counting how many neurons implement it measures a quantity with a
+clear meaning, and the network is small enough that every neuron can
 be examined.
 
 A neuron stays in use when the credit it receives is large relative to the
@@ -173,7 +199,7 @@ percent.
 
 The intervention changes a property of the update, so on its own it leaves
 open whether the circuit followed the credit or something that travels with
-it. The control that closes this imposes a credit profile directly and uses a
+it. The control for this imposes a credit profile directly and uses a
 random permutation, drawn once per run, to decide which neuron receives which
 magnitude, so the assignment has nothing to do with what any neuron is
 computing. Circuit participation follows the imposed value, from $0.637$ to
@@ -188,15 +214,16 @@ adaptive optimizer, a combination whose side effects have been known for
 years, and the paper says the setting is there to test the condition rather
 than as a recommendation. Under decoupled weight decay, which is what current
 training code uses, the reference network is already distributed in most of
-the places the chapter looks. The condition itself is general and comes
-through that change intact. Its other two terms, an adaptive optimizer's numerical floor and the
+the places the chapter looks. The condition itself is general and survives
+that change. Its other two terms, an adaptive optimizer's numerical floor and the
 decay of a trainable gain, dominate only where the decay reaches a network's
 normalisation parameters, which most current code does not do. With decay on
 the weight matrices alone the untouched network sits at $0.82$ and the
 intervention lifts it to $0.91$, a gap the paper's own limitations say the
 condition does not explain.
 
-Of the four prices named so far, three follow from what the measure counts. The fourth has a different source. A concentrated
+Three of the four prices named so far follow from what the measure counts.
+The fourth comes from somewhere else. A concentrated
 network reaches a new task faster by recruiting the neurons it had left idle,
 and the idle capacity does the work there.
 
@@ -210,13 +237,13 @@ Other components of the training setup leave structure behind too. With
 backpropagation held fixed and the training objective varied, the update to a
 Transformer's attention weights is a sum over whichever ordered pairs of
 tokens the objective admits. Bidirectional training enters each pair in both
-orders and the weights stay close to symmetric, while autoregressive training
+orders and the weights stay close to symmetric. Autoregressive training
 makes a token the target once and the context of every later token, and the
 weights become directional, meaning that columns of high norm come to
 outnumber rows of high norm~\cite{saponati_underlying_2025}. The measured object
 there is a column of a bilinear form, where \cref{chap:grokking} counts
-neurons, so a second component is settling a second property and the
-measurement is a different one. The chapter adds scale, in models far larger
+neurons, so the property and the
+measurement are both different. The chapter adds scale, in models far larger
 than the grokking setting reaches.
 
 A third property is left free by the loss altogether. A latent world model is
@@ -231,10 +258,10 @@ needs no retraining, removes most of the probe's error.
 That chapter sets a standard for readouts, and the standard is the one method
 in this thesis that crosses chapters. Three of its four checks apply to the
 participation ratio, which is itself a readout taken from weight norms, and
-the discussion runs those three. Part of the result is uncomfortable. The measures tied to the computation place the untouched
+the discussion runs those three. The measures tied to the computation place the untouched
 network lower than the structural one does, so the direction of the result
 holds up while the level the structural measure reports comes out too high. One piece of evidence
-comes through clean, since an optimizer that normalises per neuron reaches a
+is unaffected. An optimizer that normalises per neuron reaches a
 distributed circuit while holding each neuron's incoming weight norm fixed,
 which leaves no room for scale moved between a neuron's incoming and outgoing
 weights to account for its result. Beyond that standard the chapters share
@@ -249,9 +276,9 @@ filtered out even when more than half the input is corrupted, occluded figures
 are completed, and fragments learned separately recombine into patterns the
 network never saw~\cite{sager_cooperative_2026}. It reaches by construction
 the redundancy of support that a learning rule can be made to produce by
-training, and it reached it first: that work was submitted in $2024$ and the
-grokking work is from $2026$, so the two lines converge on a mechanism with
-neither one following from the other. It has been demonstrated only on line
+training. That work was submitted in $2024$ and the
+grokking work is from $2026$, so the two lines reached the same mechanism
+independently. It has been demonstrated only on line
 drawings, and the chapter is offered as a proposal.
 
 
@@ -287,7 +314,7 @@ drawings, and the chapter is offered as a proposal.
 
 Question $6$ is the one question that two chapters bear on. It required no
 experiments, since it applies the method of one chapter to the measure of
-another, and a reader with both chapters open will ask it first.
+another.
 
 
 % ─────────────────────────────────────────────────────────────────────────────
@@ -328,19 +355,19 @@ another, and a reader with both chapters open will ask it first.
     paper. \Cref{chap:further}.
 
     \item Three contributions of the frame itself: the vocabulary above, a
-    sort of the survey's six gaps by what each one is a property of, and the
+    sorting of the survey's six gaps by what each one is a property of, and the
     application of one chapter's standard for readouts to another chapter's
     measure, which is the one place where the method of one chapter is turned
     on the measure of another.
 \end{itemize}
 
 A cumulative thesis invites the question of what is left if its lead paper is
-removed. The claim about circuits would go with it, since that chapter is
-where it is established. Four things would remain: an independent structural
+removed. The claim about circuits would go with it, since that chapter carries
+the evidence for it. Four things would remain: an independent structural
 result about attention weights in models at scale, a methodological correction
-to how latent world models are scored, a survey that sets the stake, and an
+to how latent world models are scored, a survey that poses the question, and an
 architecture that reaches the same mechanism by another route. They amount to
-a body of work, while the argument of this thesis rests on a single pillar.
+a body of work, and the argument of this thesis rests on one chapter.
 
 Four chapters reproduce a paper, three of them published and one not yet
 submitted, and the survey of
@@ -352,5 +379,5 @@ published, then a chapter summary. The imported text keeps the spelling,
 notation and figure numbering it was published with, so a reader will find
 American spelling inside those chapters and British spelling around them, and
 where a chapter's notation differs from the thesis's the chapter introduction
-gives the mapping. A citation in the margin is a work at its first mention in
+gives the mapping. A margin citation marks a work at its first mention in
 a chapter, and the bibliography carries all of them in full.

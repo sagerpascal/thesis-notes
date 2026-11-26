@@ -65,10 +65,10 @@ A network with more parameters than training examples can fit its training
 data exactly. It can do so even when the labels are random, which means that
 no property of the data stands in the way of memorisation and that reaching
 zero training loss says almost nothing about which function was
-found~\cite{zhang_understanding_2017}. Fitting alone constrains very little.
+found~\cite{zhang_understanding_2017}.
 
 The settings that fit therefore form a set. Many of them reach the same
-training loss, and they differ in properties the loss never sees: how large the weights are, how wide the margin is, how the computation
+training loss, and they differ in properties the loss does not constrain: how large the weights are, how wide the margin is, how the computation
 is arranged across the network's parts. Classical accounts of generalisation
 were built for the regime in which that set is small, and the behaviour of
 modern networks past the interpolation threshold does not fit
@@ -126,9 +126,8 @@ The general statement is that every continuous symmetry of the
 parameterisation gives a quantity the dynamics cannot
 alter~\cite{kunin_neural_2021}. Rescaling a unit's incoming weights and
 dividing its outgoing weights by the same factor leaves the function
-unchanged, and permuting units has the same effect. Each such freedom pins
-something in the flow. Weight decay and momentum break these conservation laws, and they
-break them in ways that can be written down.
+unchanged, and permuting units has the same effect. Weight decay and momentum break these conservation laws in ways that can be
+written down.
 
 The consequence this thesis uses is about ratios. A flow that conserves the
 ratio between two units' contributions holds the relative sizes the network
@@ -144,15 +143,14 @@ and effective dimension are all properties of the whole parameter vector, and
 a network can be described completely in those terms without any statement
 about which of its units are doing the work. The closest the literature comes
 to a structural claim is the bias of deep matrix factorisation towards
-solutions of low rank, which is a statement about the
+solutions of low rank, a statement about the
 spectrum~\cite{arora_implicit_2019, gunasekar_characterizing_2018}.
 
 The part of the procedure these results vary is also narrow. They vary the
 optimizer, or the geometry of the update, or the scale of the initialisation.
 The computation that assigns each parameter its share of the error stays at
-backpropagation throughout. That is the opening this thesis works in: a
-property the literature has not asked about, and a component of the procedure
-it has not varied.
+backpropagation throughout. This thesis works on a property the literature has not asked about, and on a
+component of the procedure it has not varied.
 
 
 \section{Credit assignment algorithms and optimizers have been compared on convergence and accuracy}
@@ -169,8 +167,8 @@ it has not varied.
 Backpropagation computes each weight's share of the output error by sending
 the error backwards through the transpose of the forward
 weights~\cite{rumelhart_learning_1986}. A biological circuit has no obvious
-way to hold that transpose, which is the objection that sent people looking
-for alternatives~\cite{crick_recent_1989}.
+way to hold that transpose, and that objection motivated the
+alternatives~\cite{crick_recent_1989}.
 
 Random feedback turned out to be enough. Routing the error through a fixed
 random matrix still trains a network, because the forward weights move into
@@ -240,15 +238,15 @@ is shared by many neurons at once.
 
 At the other end sits a normaliser shared by exactly the weights entering one
 neuron. Nero normalises the update of each neuron's incoming weights and
-constrains their norm~\cite{liu_learning_2021}. Weight normalisation is a different
-thing despite the resemblance. It reparameterises those weights into a direction and a
+constrains their norm~\cite{liu_learning_2021}. Weight normalisation reparameterises those weights into a direction and a
 length and leaves the update itself alone~\cite{salimans_weight_2016}, so a
 neuron's gradient is never rescaled against the other terms of its update.
-\Cref{chap:grokking} measures both, and only Nero distributes.
+\Cref{chap:grokking} measures both, and only Nero reaches a distributed
+circuit.
 
 These methods are usually compared on convergence speed and final accuracy,
-and sorted along axes other than the one above, which is the axis
-\cref{chap:grokking} sorts them along.
+and sorted along axes other than the one above. \Cref{chap:grokking} sorts
+them along this one.
 
 \subsection{These rules are known by their convergence and their accuracy}
 \label{sec:bg_rulesgap}
@@ -312,8 +310,8 @@ the analysis carries over to composition in a group that is not commutative,
 where the network uses the group's irreducible representations in place of
 frequencies~\cite{chughtai_toy_2023}.
 
-A margin analysis of a one hidden layer model sharpens the picture and bundles
-two properties together. The solutions it describes have neurons that each
+A margin analysis of a one hidden layer model bundles two properties
+together. The solutions it describes have neurons that each
 tune to a single frequency, and they have a computation carried by many
 neurons at once~\cite{morwani_feature_2024}. These are separate properties.
 One question asks what each neuron represents, another asks how many neurons
@@ -330,7 +328,7 @@ all~\cite{luo_phase_2021}.
 \subsection{The assumption is that the task fixes the circuit}
 \label{sec:bg_universality}
 
-Running through this work is the assumption that the task settles the answer.
+The assumption running through this work is that the task settles the answer.
 Its strongest form is universality, the claim that networks solving the same
 task converge on the same features and the same construction, so that an
 account read out of one network stands for the
@@ -360,7 +358,7 @@ networks trained one way, by backpropagation under an adaptive optimizer.
 
 Whether a stimulus is represented by a few highly selective cells or by a
 pattern of activity over many is among the oldest questions about neural
-representation. The first position has a clean statement in the proposal that
+representation. The first position is stated in the proposal that
 perception is built from the responses of cells of increasing
 specificity~\cite{barlow_single_1972}, and the second in the argument that a
 concept is better held as a pattern over many units, each of which
@@ -368,18 +366,18 @@ participates in many concepts~\cite{hinton_distributed_1986}.
 
 Sparsity also follows from an objective. Optimising a linear code of
 natural images for sparse activity yields filters that are localised, oriented
-and bandpass, which is what receptive fields in primary visual cortex look
-like~\cite{olshausen_emergence_1996}, and the argument has been developed as a
+and bandpass, like receptive fields in primary visual
+cortex~\cite{olshausen_emergence_1996}, and the argument has been developed as a
 general principle for sensory coding~\cite{olshausen_sparse_2004} and realised
 in learning rules that produce sparse
-representations~\cite{foldiak_sparse_1995}. Cells of remarkable specificity do
-exist: single neurons in the human medial temporal lobe respond to one person
+representations~\cite{foldiak_sparse_1995}. Cells of high specificity do
+exist. Single neurons in the human medial temporal lobe respond to one person
 across photographs, drawings and the written
 name~\cite{quianquiroga_invariant_2005}. That is evidence for one end of the
 range, and the question itself remains open.
 
-The relation between that literature and this thesis is an analogy, and where it fails should
-be said before the measure is borrowed from it. Sparse
+The relation between that literature and this thesis is an analogy, and it
+fails in three respects. Sparse
 against distributed coding is a claim about how a population represents
 stimuli, measured over an ensemble of stimuli, where the quantity this thesis
 measures is structural and is read off the weights. The mechanisms that
@@ -400,7 +398,7 @@ lost. If a signal is summed over many carriers, removing a few changes the sum
 little, and the fluctuation around the average shrinks as the number of
 carriers grows, which is the standard population coding
 argument~\cite{averbeck_neural_2006}. A representation carried by few cells
-buys something else. Fewer shared cells means that storing something new
+has a different advantage. Fewer shared cells means that storing something new
 disturbs less of what is already there, and capacity arguments favour sparse
 connectivity for the same
 reason~\cite{rolls_relative_1990, litwinkumar_optimal_2017}.
@@ -408,8 +406,8 @@ reason~\cite{rolls_relative_1990, litwinkumar_optimal_2017}.
 Both effects appear in artificial networks, where they have been studied under
 other names. Removing parameters by their effect on the loss is an old
 compression technique~\cite{lecun_optimal_1989} and remains the basis of
-modern pruning~\cite{han_learning_2015}. How much a trained network depends on
-single directions in activation space varies, and depending on few of them
+modern pruning~\cite{han_learning_2015}. Trained networks differ in how much they depend on
+single directions in activation space, and depending on few of them
 goes with worse
 generalisation~\cite{morcos_importance_2018, zhou_importance_2018}. Sparse
 subnetworks exist inside dense ones that train to full accuracy on their
@@ -436,9 +434,9 @@ be run together.
 The measure has to be chosen with care, because some quantities that look like
 measures of spread depend on the basis they are computed in. Spectral entropy
 of a weight matrix is one. A measure taken over the units of a layer inherits
-whatever freedom the parameterisation leaves in the size of a unit's weights,
-which is why \cref{chap:grokking} reports measures tied to the computation
-alongside the structural one, and why the two do not always agree.
+whatever freedom the parameterisation leaves in the size of a unit's weights.
+\Cref{chap:grokking} therefore reports measures tied to the computation
+alongside the structural one, and the two do not always agree.
 
 
 \section{The objective decides which token pairs reach a Transformer's attention weights}
@@ -482,7 +480,7 @@ that followed~\cite{brown_language_2020, touvron_llama_2023a}. Here a token is
 the target exactly once and is context for every token after it, so a pair
 enters in one order.
 
-Stated neutrally, the two objectives define different sets of ordered token
+The two objectives therefore define different sets of ordered token
 pairs, and the update to the attention weights is a sum over the pairs the
 objective admits. \Cref{chap:attention} works out what that difference leaves
 in the trained weights.
@@ -490,7 +488,7 @@ in the trained weights.
 \subsection{Reading structure off attention weights has been attempted from the outside}
 \label{sec:bg_interp}
 
-The usual approach is to interrogate a trained network. Probing fits a light
+The usual approach is to examine a trained network. Probing fits a light
 classifier on frozen features and asks whether some property is decodable from
 them~\cite{belinkov_probing_2022}, and the control task literature shows how
 readily a probe's success overstates what the model itself
@@ -529,8 +527,8 @@ the weights, and \cref{chap:attention} starts from there.
 No procedure generalises from finite data without a preference among the
 hypotheses that fit it. Averaged over all problems no learner beats any
 other~\cite{wolpert_free_1997}, so every learner carries a bias and the
-question is which one, with the classical statement of the cost being the
-trade between bias and variance~\cite{etal_neural_1992, mitchell_need_1980}.
+question is which one. The classical statement of the cost is the trade
+between bias and variance~\cite{etal_neural_1992, mitchell_need_1980}.
 
 The bias can be placed in the architecture. Sharing weights across positions
 makes a network equivariant to translation~\cite{etal_gradient_1998}, and the
@@ -583,10 +581,10 @@ magnitude is free, and the collapse phenomena studied in self supervised
 learning show what a free direction in the representation can
 do~\cite{grill_bootstrap_2020, chen_exploring_2021, jing_understanding_2022}.
 
-The control that catches a readout reporting the wrong quantity is a predictor
-that learns nothing. Several fields have found headline results that a trivial
-baseline matches once someone ran
-one~\cite{ferraridacrema_really_2019, musgrave_metric_2020, lin_neural_2019}, and in
+A predictor that learns nothing is the control for a readout that reports the
+wrong quantity. Several fields have found that a trivial baseline
+matches their headline results once it is
+run~\cite{ferraridacrema_really_2019, musgrave_metric_2020, lin_neural_2019}, and in
 each case the field answered with a protocol~\cite{henderson_deep_2018}. This
 thesis holds its own comparisons to that standard.
 
@@ -607,8 +605,7 @@ neurons becomes the unit in which something is
 represented~\cite{hebb_organization_1949}. Support is structural: a neuron is
 part of the representation because other neurons hold it there.
 
-Associative memory made the idea precise, and the precise form of it turned
-out to be a rigid one. Strengthening the connection between every pair of neurons active in a pattern
+Associative memory made the idea precise, in a rigid form. Strengthening the connection between every pair of neurons active in a pattern
 stores that pattern as a whole~\cite{amari_learning_1972}, and retrieval
 becomes descent on an energy function towards the nearest stored
 state~\cite{hopfield_neural_1982}. A stored pattern is a complete snapshot
@@ -650,8 +647,8 @@ convolutional networks handle routinely.
 \label{sec:bg_substratelimits}
 
 The features these models compose are hand designed rather than learned from data. The demonstrations are on
-small, often synthetic inputs. The third is that these models have dynamics by
-which a representation settles, while none of them defines a transition over
+small, often synthetic inputs. These models have dynamics by
+which a representation settles, and none of them defines a transition over
 the world being represented, so there is nothing in them to plan with.
 \Cref{chap:cna} inherits all three.
 

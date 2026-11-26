@@ -88,21 +88,21 @@ success rates almost six times lower than people. The survey cites three
 causes: the interface changes while the agent is working, the task requires
 switching between applications, and the interface is dense, as a spreadsheet
 is. The figure comes from one benchmark, which the survey cites rather than
-runs~\cite{sager_survey_2026}. This thesis starts at that distance between
-what these systems are asked to do and what they manage.
+runs~\cite{sager_survey_2026}. This thesis starts from the difference
+between what these systems are asked to do and what they manage.
 
 The survey classifies $87$ agents and $33$ datasets from publications between
 $2018$ and $2024$. The number of papers read is larger, because agents and
 datasets are separated in the analysis and a paper may supply either.
 
-The survey draws its boundary in five places, each for a reason. Agents that only give
+The survey draws its boundary in five places. Agents that only give
 advice are out, because the survey is about systems that act. Agents that play
 video games, control server facilities, write code or test software are out,
 because each is a field with its own literature. Only instructions given as
 text are covered, and only agents built on deep learning, which leaves out the
 rule based automation that does much of this work in practice. Coverage is
-also restricted to fully disclosed systems, which leaves out some of the
-recent commercial products, the ones a reader in $2026$ thinks of first.
+also restricted to fully disclosed systems, which leaves out the best known
+recent commercial products.
 
 The survey is not a systematic review, and says so. The field lacks a shared
 vocabulary, which makes a classic systematic review infeasible, so the
@@ -138,9 +138,9 @@ capability across agents, because many of the surveyed systems cover only part
 of a benchmark and report different metrics, which makes a common ranking
 infeasible. It carries no analysis of how individual design choices affect
 performance. It covers instructions given as text. The fourth limit concerns
-an observation and action loop that changes over time, which the scheme would
-accommodate while the survey applies it only to interaction patterns that stay
-fixed, a choice of scope the scheme itself does not force.
+an observation and action loop that changes over time. The scheme would
+accommodate it, and the survey applies the scheme only to interaction patterns
+that stay fixed. That is a choice of scope the scheme itself does not force.
 
 % ─────────────────────────────────────────────────────────────────────────────
 \section{The field is moving to foundation agents and has not settled how they learn}
@@ -161,10 +161,10 @@ agents, so they count strategies and leave the agents unpartitioned. Among the
 agents that do learn from experience, behaviour cloning is the most common
 choice.
 
-The modality the agents observe through is moving in one direction without
-having arrived. Counting agents by modality, $35$ observe through text alone, $31$ through
+The modality the agents observe through is changing. Counting agents by
+modality, $35$ observe through text alone, $31$ through
 images, $15$ through both and $4$ indirectly, which again totals $85$ rather
-than $87$. Text is still the most common single modality. The movement is in the yearly counts: agents observing through
+than $87$. Text is still the most common single modality. In the yearly counts, agents observing through
 images go from none in $2022$ to $12$ in $2023$ and $19$ in $2024$, while the
 text counts over the same years are $3$, $10$ and $8$.
 
@@ -196,9 +196,9 @@ Applying the taxonomy to the $87$ agents yields six limitations that recur acros
     and partly in the environment, whose dynamics are usually unknown.
 
     \item \textbf{Low task complexity in benchmarks.} Benchmark designers have
-    pursued realistic perception ahead of realistic tasks. The missing
-    ingredient is structural and causal dependency between the actions in a
-    sequence, which is where the difficulty of a real task lies.
+    pursued realistic perception ahead of realistic tasks. Benchmarks lack
+    structural and causal dependency between the actions in a sequence, and
+    that is where the difficulty of a real task lies.
 
     \item \textbf{Non standardised evaluation.} Metrics differ between papers,
     and success rates in particular are computed in ways that are not
@@ -219,8 +219,7 @@ different in kind. The paper presents it as a set of real world discrepancies
 that the current literature does not address, which makes it the survey's own
 addition to the list.
 
-Against the six the paper sets six directions, which are as much of its
-contribution as the gaps are. It recommends observation spaces built on images
+Against the six the paper sets six directions. It recommends observation spaces built on images
 for consistent perception, learning strategies that cost less and so scale and
 adapt better, policy architectures that support reasoning and planning over
 long horizons, benchmarks that combine realistic perception with task
@@ -233,27 +232,25 @@ grounded in the conditions under which these agents would actually run.
 % ─────────────────────────────────────────────────────────────────────────────
 
 Those two gaps are where the thesis begins. Three are about evaluation and about the conditions the field assumes when it
-builds. The remaining one, planning over many steps, does not sort, for a
-reason the fourth paragraph of this section sets out. None of the other four
+builds. The remaining one, planning over many steps, does not fit either side, for a
+reason given below. None of the other four
 is this thesis's subject.
 
 Taking the first that way is a reading, and the survey supports it only in
 passing. Its own diagnosis of insufficient generalisation is the input
-modality, and the remedy it proposes is to change what the agent observes. The
-sentence this thesis leans on is the survey's aside that an agent trained on
+modality, and the remedy it proposes is to change what the agent observes. This thesis leans on the survey's aside that an agent trained on
 such representations may develop heuristics specific to the situations it saw,
-which do not carry beyond the training data. The survey's own diagnosis
-points at the input format, and a heuristic learned in training is a property
+which do not carry beyond the training data. A heuristic learned in training is a property
 of what training produced. The survey offers the point as a hypothesis.
 
 The second gap needs a distinction. The survey counts the cost of the whole
 training pipeline, simulators and labelled demonstrations included, and its
 recommendation asks for learning strategies that cost less and adapt better,
-so it already reaches partway into what follows. The component this thesis
-takes is the narrower one, how much data a network needs before it generalises
-and how well what it learnt carries to a related task.
+so it already reaches partway into what follows. This thesis takes the narrower
+component, how much data a network needs before it generalises and how well
+what it learnt carries to a related task.
 
-Planning is the gap that does not sort. The survey puts the difficulty in a model whose planning over
+Planning is the gap that does not fit either side. The survey puts the difficulty in a model whose planning over
 long horizons is weak and in an environment whose dynamics are unknown, and
 its recommendation asks for better policy architectures while one of its two
 remedies is a hybrid with symbolic planning. It therefore sits partly inside
@@ -264,7 +261,8 @@ The survey cannot settle what causes the two gaps it hands over. It classifies $
 across them, so it does vary the procedure. It never varies the procedure with
 the task, the data, the architecture and the width held fixed, which is the
 only comparison in which a difference between two trained networks can be
-attributed to how they were trained, and no survey could. A success rate
+attributed to how they were trained, and no survey could run that
+comparison. A success rate
 cannot separate two networks that score alike either. The rest of this thesis
 therefore measures inside the network, on tasks small enough that the solution
 can be read neuron by neuron.

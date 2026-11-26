@@ -56,12 +56,12 @@ is trained.
 This chapter makes that comparison in the smallest setting where it can be
 made properly. Modular addition is one of the few tasks whose generalising
 solution has been read out neuron by neuron, so a count of how many neurons
-implement it is a count of something whose meaning is settled, and a network
+implement it has a clear meaning, and a network
 of a few hundred hidden units is small enough that every one of them can be
 examined.
 
-The chapter is where this thesis establishes its claim, and no later chapter
-establishes it again. Everything \cref{sec:intro_rule} states in one line is
+This chapter is where the thesis makes its case, and no later chapter makes
+it again. Everything \cref{sec:intro_rule} states in one line is
 stated here in full, with the controls that support it and the settings where
 it does not apply.
 
@@ -71,7 +71,7 @@ participation} for the same quantity divided by the width of the layer. Both
 are the circuit this thesis defines, reported two ways. \emph{Credit
 participation} applies the same measure to the credit each neuron receives
 instead of to its outgoing weight norm, so the two are distinct quantities
-that agree in some of the comparisons and part company in others. The paper's
+that agree in some of the comparisons and disagree in others. The paper's
 \emph{grain} is the number of parameters that share one normalising factor in
 an optimizer's update, which is the axis \cref{sec:bg_grain} lays the
 optimizers along.
@@ -106,10 +106,10 @@ optimizers along.
 Every learning rule that groks modular addition recovers the same Fourier
 construction, and the count of neurons implementing it varies from rule to
 rule at one width, with everything outside the rule held constant. Among the
-eight that concentrate the spread is modest, from $0.470$ to $0.613$ of the
+eight that concentrate, the spread is modest, from $0.470$ to $0.613$ of the
 layer. Nero and the credit equalisation this
-chapter introduces reach the other end, near $0.99$, so the full range
-belongs to this comparison and reaches past the optimizers in general use.
+chapter introduces reach the other end, near $0.99$, so this comparison covers
+the full range and reaches past the optimizers in general use.
 Unless
 stated otherwise the measurements concern the first of the network's two
 hidden layers.
@@ -118,8 +118,8 @@ A neuron survives when its credit is large beside the part of its update that
 no gradient supplies. That one criterion accounts for three mechanisms which
 had been described separately: a weight decay term added to the gradient
 before an adaptive optimizer, the numerical floor in that optimizer's
-denominator, and the decay of a trainable per neuron gain. The control that
-establishes it, holding each neuron's ratio of credit to that term fixed while
+denominator, and the decay of a trainable per neuron gain. The control for
+it, holding each neuron's ratio of credit to that term fixed while
 equalising the gradients, works fully for the decay and the gain and removes
 about half of the effect for the numerical floor. For the gain the
 intervention has to act on the gain and the outgoing weights as well as the
@@ -127,11 +127,12 @@ incoming rows: equalising the incoming rows alone gives $0.364$ against a
 reference of $0.366$, which leaves the measure where it was.
 
 Acting on the condition moves the circuit. Equalising the credit each neuron
-receives, while leaving every gradient's direction untouched, lifts a layer of
+receives, while leaving every gradient's direction unchanged, lifts a layer of
 $256$ units from $60$ per cent in use to $99$, about $154$ neurons against
 about $254$. The same expansion follows when the
 intervention is switched on after the network has already generalised, so the
-circuit stays open under the rule and is never fixed once at the transition.
+circuit stays open under the rule rather than being fixed once at the
+transition.
 Margin and parameter
 norm stay within a few percent and mean test accuracy falls from $0.998$ to
 $0.976$.
@@ -169,7 +170,7 @@ further, and on a target built from fresh combinations of the features it
 already holds it arrives in $640$ epochs against $1540$ for the spread one,
 largely by recruiting the neurons it was not using. The distributed circuit's
 $1540$ epochs about match the $1410$ needed from scratch, so the gain belongs
-to concentration and no penalty attaches to the spread circuit. Neither
+to concentration and the spread circuit pays no penalty. Neither
 circuit helps when a target leaves the features alone and changes only which
 answer they support. On modular multiplication training from scratch beats
 every pretrained network, at any setting of the intervention. The move itself
@@ -177,7 +178,7 @@ costs the two points of test accuracy above.
 
 The effect grows with width: across widths from $32$ to $2048$ the untouched network's participation falls from
 $0.937$ to $0.162$, so at width $32$ there are $30$ of $32$ neurons in use
-before anything changes and the intervention finds a thirty first, while at
+before anything changes and the intervention reaches $31$, while at
 width $2048$ it uses $332$ and the
 equalised network $2046$. On a vision task and on a canonical transformer the
 untouched network is already distributed and the intervention changes nothing.
@@ -185,25 +186,25 @@ The reference configuration also puts an L2 penalty into the gradient ahead of
 an adaptive optimizer, a pairing the paper presents as a test bed for the
 condition. Decouple the decay, as current training code does, and the
 untouched network already spreads its computation across most of the settings
-measured here. The condition itself comes through that change intact. Its other two terms dominate only where the decay reaches the
+measured here. The condition itself survives that change. Its other two terms dominate only where the decay reaches the
 normalisation parameters, which most current code does not do, and with decay
 on the weight matrices alone the reference sits at $0.82$ against $0.91$ under
-the intervention. That remaining gap, and the $0.91$ against $0.96$ on modular
-addition, the paper's limitations say the condition does not explain.
+the intervention. The paper's limitations say the condition does not explain that remaining
+gap, or the $0.91$ against $0.96$ on modular addition.
 
-The condition reaches beyond the toy setting even where the rest of the result
-has not been measured there. In a language model of $30$ million parameters
+The condition reaches beyond the toy setting, even though the rest of the
+result has not been measured at that scale. In a language model of $30$ million parameters
 trained with an adaptive optimizer and an L2 penalty, balancing each unit's
 decay against its gradient leaves $1.3\%$ of the units nearly unused instead
 of $24\%$, at a lower validation loss. Decoupling the decay instead leaves
-$0.9\%$ at a lower loss still, which follows from the condition and competes
-with nothing in it: decoupling stops a non gradient term from dominating, and
+$0.9\%$ at a lower loss still, which follows from the condition and does not
+conflict with it. Decoupling stops a non gradient term from dominating, and
 balancing the credit against it does the same thing another way. The redistribution also holds on
 modular subtraction and multiplication, on composition in a permutation group,
 on sparse parity and on a transformer with a wide feedforward block.
 
-One measurement in this chapter deserves the scrutiny \cref{chap:bounded}
-brings to readouts, and gets it in \cref{chap:discussion}. The circuit is read
+One measurement in this chapter needs the scrutiny \cref{chap:bounded}
+brings to readouts, and \cref{chap:discussion} applies it. The circuit is read
 off outgoing weight norms, and a rescaling that multiplies a neuron's incoming
 weights and divides its outgoing weights by the same factor changes those
 norms without changing the function. This chapter answers that with measures
@@ -211,10 +212,10 @@ tied to the computation. Weighting a neuron by what it contributes on real
 inputs puts the untouched network at $0.343$ and the equalised one at $0.813$,
 and measuring what is lost when a neuron is removed puts them at $0.422$ and
 $0.801$, against $0.602$ and $0.992$ for the structural measure. All three
-move the same way and the structural measure is the most generous of them. The
+move the same way and the structural measure reports the highest value. The
 second answer is Nero, which holds each neuron's incoming weight norm fixed
 and still reaches participation $0.986$ at test accuracy $0.985$, so that
-result cannot be scale moved between the two sides of a neuron.
+result cannot be explained by scale moved between the two sides of a neuron.
 
 \Cref{chap:attention} asks the same kind of question about a different
 component. There the credit assignment algorithm is held fixed and the

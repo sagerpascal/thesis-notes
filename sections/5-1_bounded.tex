@@ -48,21 +48,21 @@ The setting is a latent world model, which encodes an observation, predicts
 forward in its own latent space, and never reconstructs an observation. There
 is nothing directly interpretable in that space, so a probe stands in for one.
 A regressor is fitted from latent space to physical state on encoded
-observations and then turned loose on the latents the model predicts. The quantity the
+observations and then applied to the latents the model predicts. The quantity the
 probe is supposed to report is how well the model predicts the state.
 
-Where the training loss leaves the norm of a latent free, most of what the
-probe reports is the drift in that norm. This is the same shape of problem as
-the one the previous chapters have to answer about their own measure, and
+Where the training loss leaves the norm of a latent free, the probe reports
+mostly the drift in that norm. The previous chapters face the same problem
+about their own measure, and
 \cref{chap:discussion} turns the standard set here back on the participation
-ratio. The contribution to the thesis argument is therefore twofold. The
+ratio. The
 chapter takes up a property that training leaves open and that something else
-then settles, which is the thesis's subject in a third substrate. It also
+then settles, which is the thesis's subject on a third object. It also
 supplies the one standard in this thesis that applies to more than one
 chapter.
 
 This chapter has no circuit in it and computes no participation ratio. It is
-the methodological chapter and is introduced as such. The manuscript it
+the methodological chapter. The manuscript it
 reproduces is not yet submitted, as the publication box above states.
 
 % ---------------------------------------------------------------------------
@@ -94,7 +94,7 @@ reproduces is not yet submitted, as the publication box above states.
 
 Fit a regressor from latent space to physical state on encoded observations,
 apply it to predicted latents, and it responds to the size of what it is given
-as well as to the direction, and the training loss of a
+as well as to the direction. The training loss of a
 decoder free world model need not fix that norm. A cosine loss compares
 directions and leaves the norm free. During autoregressive rollout the norm of
 a predicted latent then drifts while its direction stays accurate, and the
@@ -106,7 +106,7 @@ prediction step multiplies the norm by ten within $47$ steps, and the probe's
 error reaches $27$ times that of always predicting the mean state. When the norm varies
 independently of the true error, the probe orders only about $61\%$ of pairs
 of latents correctly, where chance is $50\%$. A worse model that drifts less
-can therefore rank above a better one, and the chapter shows it happening.
+can therefore rank above a better one, and the chapter shows that it does.
 Against models
 built to have a known accuracy, the ordinary probe ranks the worse model first
 in all $120$ pairs, and re-projection recovers $88$ of those rankings with no
@@ -131,17 +131,17 @@ rankings between the four dynamics modules holds, because the rollouts do no
 better than a probe fitted from the initial encoding, or they land away from
 the directions the encoder produces. That is a negative result about the
 authors' own models, and it is the strongest evidence in the chapter that the
-checks have teeth.
+checks can reject a result.
 
-Where the training design already keeps the norm in check, the correction
+Where the training design already constrains the norm, the correction
 changes nothing and should not be applied blindly. Squared error training
 penalises a wrong norm within the supervised horizon, and there re-projection
 raises the error for most module and task combinations, because the norm is
-then carrying the model's uncertainty about an uncertain future and removing
+then carrying the model's uncertainty about the future and removing
 it discards information. An output constraint that sets the norm of every
 prediction from its direction leaves predictions unchanged under re-projection
 by construction. Beyond the supervised horizon the drift returns even under
-squared error. The chapter asks that an evaluation establish which quantity
+squared error. The chapter asks that an evaluation show which quantity
 its readout responds to before its ranking is read. Removing norms is a
 separate question and the chapter takes no position on it.
 

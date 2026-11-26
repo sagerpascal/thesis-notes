@@ -45,15 +45,14 @@ on the graphics card, a quantitative performance evaluation, and a qualitative
 study in which eight human raters judged the generated text.
 
 Two results matter here. Quantisation reduces the memory a model needs by a
-large factor, which is the saving it is sold on. It also costs text quality
-that the human raters noticed and that the standard automatic metrics missed,
-where the advertising of the day promised a saving without a cost. Low rank
+large factor. It also costs text quality that the human raters noticed and
+that the standard automatic metrics missed. Low rank
 adapters allow a model to be fine tuned with moderate compute and avoid that
 cost.
 
 The second result is the one the thesis uses. A method was accepted on a score
 that was not sensitive to the property the score was taken to stand for, and
-the gap only became visible when a different readout, human judgement, was
+that only became visible when a different readout, human judgement, was
 applied to the same models. \Cref{chap:bounded} analyses the same failure in
 a setting where the readout admits a correction. The two are cases of one
 mistake, with a different mechanism behind each.
@@ -87,8 +86,7 @@ The released baselines include architectures chosen because their inductive
 biases suit composition, among them a diffusion based Transformer and
 recurrent Transformers with adaptive computation time. Every one of them
 reaches strong accuracy on the compositions it was trained on, and every one
-fails on compositions held out from training. The failure is consistent across
-the architectures tested.
+fails on compositions held out from training.
 
 For this thesis the result is a measurement of the first gap named in
 \cref{chap:acu}. A model that scores well in domain can still fail
@@ -127,8 +125,8 @@ accuracy with less annotated training data. Annotation is the scarce resource
 in a clinical setting, so the second result is the useful one.
 
 The work belongs in this thesis as a case where structure was supplied
-deliberately from outside the data and the gain was measured against the one
-comparison that settles it, the identical model without that structure.
+deliberately from outside the data, with the gain measured against the
+identical model without that structure.
 
 % ---------------------------------------------------------------------------
 \section{Knowledge held in an index at inference time needs no training}
@@ -153,7 +151,7 @@ brittle and semantic matching alone is imprecise. The pipeline uses both.
 Keyword matching with BM25 returns the $30$ best candidates, a dense search
 over a vector store using a fine tuned retriever returns $100$, the two
 candidate sets are merged, and a cross encoder built on a language model
-rescores what is left.
+rescores the shortlist.
 
 The pipeline reaches a mean reciprocal rank at five of $76.46\%$ on the
 development set, which placed first on that leaderboard, and $66.43\%$ on the
@@ -161,8 +159,7 @@ hidden test set, which placed third of $31$ teams and within two percentage
 points of the winning system. It runs open source models locally and uses no
 external training data.
 
-This work sits beside the thesis argument because of the form its solution
-takes. The knowledge the system needs is held in an index and fetched while
+This work sits beside the thesis argument. The knowledge the system needs is held in an index and fetched while
 the system runs, with none of it written into the weights. That is one way
 around the question the rest of the thesis asks, namely what training writes
 into a network and where.

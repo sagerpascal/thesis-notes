@@ -38,7 +38,7 @@ directions alone leaves unconstrained, and shows what a measurement of it then
 reports. Together these say that different components of the
 training setup settle different structural properties, and that the objective
 settles none of them directly. Which component settled a property has to be
-established before that property is read as a fact about the task.
+identified before that property is read as a fact about the task.
 
 % ─────────────────────────────────────────────────────────────────────────────
 \section{The structural measure reports the direction of the central result and overstates its level}
@@ -57,21 +57,20 @@ The free quantity in this case is a rescaling. Multiplying a neuron's incoming
 weights by a positive constant and dividing its outgoing weights by the same
 constant leaves the function unchanged and moves the outgoing norm, so the
 measure has a degree of freedom the computation does not see. That is the same
-shape of problem as a latent whose norm drifts while its direction stays
-accurate.
+problem as a latent whose norm drifts while its direction stays accurate.
 
 Of the four checks, one does not transfer. The support check asks whether a
 prediction's direction lies among the directions the encoder produces, and
 there is no analogue for a weight norm. The other three do.
 
-The check that asks how much the reported quantity carries beyond a measure
-immune to the free direction is the expensive one. Measures tied to the
+One check asks how much the reported quantity carries beyond a measure
+immune to the free direction, and that is the expensive one. Measures tied to the
 computation, which weight a neuron by what it contributes on real inputs or by
 what is lost when it is removed, place the untouched network at about $0.34$
 and $0.42$ where the structural measure places it at about $0.60$. Under the intervention they rise to about $0.81$ and $0.80$. The check
 therefore confirms the direction of the result and puts the level in doubt.
-The headline reads that the intervention raises every measure of
-spread, with the structural one giving the largest numbers.
+The intervention raises every measure of spread, and the structural one
+gives the largest numbers.
 
 The check on agreement between readouts is passed. The three participation
 measures, structural, contribution weighted and ablation weighted, move the
@@ -81,7 +80,7 @@ two move together.
 
 The check on null controls is passed. A credit profile imposed under a random
 permutation moves the circuit while having nothing to do with what any neuron
-computes. One rule settles the gauge question outright. Nero holds each
+computes. One rule settles the rescaling question outright. Nero holds each
 neuron's incoming weight norm fixed, so it cannot move scale between the two
 sides of a neuron, and it reaches participation $0.986$ at test accuracy
 $0.985$ without the intervention at all.
@@ -105,7 +104,7 @@ quantities, and which of them a claim about spread should rest on is open.
 % ─────────────────────────────────────────────────────────────────────────────
 
 If a structural property is settled by the procedure and has a price, then it
-is a thing to be chosen. This thesis leaves three places where the choice can
+is a design choice. This thesis leaves three places where the choice can
 be made, of which the first two concern the circuit it measures and the third
 a different structure reached by the same mechanism.
 
@@ -115,14 +114,14 @@ answer is that only a normaliser shared by exactly one neuron moves the
 circuit. This is the cheapest route and the most constrained, because it
 offers whichever circuits the available rules happen to produce.
 
-The second is to impose the circuit and then establish that the imposition did
+The second is to impose the circuit and then show that the imposition did
 what it claims. The imposed profiles of \cref{chap:grokking} are an existence
 proof that the circuit can be set directly, and the standard of
 \cref{chap:bounded} distinguishes a circuit that was set from a measurement
 artefact. No experiment runs across the two chapters.
 
-The third is to build the structure into the architecture, which is
-\cref{chap:cna}. There a neuron is part of a representation only while others hold it there,
+The third is to build the structure into the architecture, as
+\cref{chap:cna} does. There a neuron is part of a representation only while others hold it there,
 so the redundancy sits in the architecture and no regulariser produces it.
 
 A structural parallel between two of the chapters is recorded here as an
@@ -139,7 +138,7 @@ unordered pairs.
 \label{sec:disc_limitations}
 % ─────────────────────────────────────────────────────────────────────────────
 
-The central result is established in one setting and the price is measured
+The central result comes from one setting and the price is measured
 only there. The condition governs unused units in a language model of $30$
 million parameters, but nothing at that scale shows the circuit to be a
 quantity with a measured cost in robustness, pruning and transfer. Those
@@ -154,8 +153,8 @@ the settings that chapter measures. The general claim, that a neuron drops out w
 is small relative to a non gradient term of its update, survives that change,
 while the claim that the condition explains what is left fails. Its other two terms dominate only where the decay reaches a network's
 normalisation parameters, and where it does not the untouched network still
-moves from $0.82$ to $0.91$ under the intervention, which the paper's
-limitations say the condition does not account for. The headline numbers
+moves from $0.82$ to $0.91$ under the intervention. The paper's own
+limitations concede that the condition does not account for it. The headline numbers
 belong to the coupled setting and should be quoted with it.
 
 The measure overstates the level, as \cref{sec:disc_standard} sets out, and
@@ -165,7 +164,7 @@ and a canonical transformer there is nothing for the intervention to do. The
 finding is about how much of the available width gets used, and a network
 whose width is already fully used is outside its scope.
 
-\Cref{chap:attention} establishes its mechanism by derivation and verifies it
+\Cref{chap:attention} derives its mechanism and verifies it
 in matched twelve layer models. The comparison across released models is
 observational, since those models differ in more than their objective. Part of
 what distinguishes the two objectives in a decoder is the attention mask,
@@ -186,10 +185,10 @@ that would connect it to \cref{chap:grokking} cannot now be made.
 Finally, no single measurement runs across the chapters. Two were planned, participation over the attention
 weights of pretrained models and neuron deletion on the nets of
 \cref{chap:cna}, and neither was made. The second cannot be made now, because
-the code no longer runs. The first remains possible, on models anyone can download, and the time to do
-it ran out. A standard
-and an argument about a shared mechanism cross the chapters, which falls short
-of a shared measurement.
+the code no longer runs. The first remains possible, on models anyone can download, and it was not
+done. A standard
+and an argument about a shared mechanism cross the chapters, and neither is a
+shared measurement.
 
 % ─────────────────────────────────────────────────────────────────────────────
 \section{Outlook}
