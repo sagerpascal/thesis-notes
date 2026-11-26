@@ -23,6 +23,7 @@ It reports per paper and never changes anything:
 
     uv run --no-project python scripts/check_layout.py
     uv run --no-project python scripts/check_layout.py --overfull
+    uv run --no-project python scripts/check_layout.py --overprint
 """
 
 from __future__ import annotations
@@ -277,6 +278,94 @@ def report_stale_bibliography() -> int:
     return 1
 
 
+
+OVERPRINT_SKIP = re.compile(r"^[\W\d_]*$")
+
+
+def report_overprint() -> int:
+    """Find text printed on top of other text.
+
+    marginnote overprints where \\marginpar would relocate, which is the
+    trade thesis_style.tex takes deliberately, so a margin note landing on
+    the margin table of contents is invisible to the log and to every other
+    check here. The only evidence is in the geometry of the output: two words
+    whose boxes occupy the same place on the page.
+
+    Maths is full of legitimate overlap, because an accent sits on its symbol
+    and a superscript hangs beside the line above. Only pairs where both
+    tokens are words of running text are reported, which leaves the two cases
+    this is for: a margin note over a contents line, and a float over a
+    paragraph.
+    """
+    from xml.etree import ElementTree as ET
+    pdf = ROOT / "main.pdf"
+    if not pdf.is_file():
+        print("  main.pdf is not there; build first")
+        return 1
+    out = subprocess.run(["pdftotext", "-bbox", "-q", str(pdf), "-"],
+                         capture_output=True, text=True).stdout
+    # Glyphs with no Unicode mapping come through as control characters and
+    # are not valid XML.
+    out = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", " ", out)
+    root = ET.fromstring(out)
+    W = "{http://www.w3.org/1999/xhtml}"
+
+    def wordish(t: str) -> bool:
+        # Two letters together, or a citation marker. A bare digit is not
+        # enough: stacked sub and superscripts are the same size as each
+        # other, so the height test above does not separate them, and a
+        # squared sigma with a subscript reports as 2 over rows.
+        return bool(re.search(r"[A-Za-z]{2,}", t)) or \
+            bool(re.fullmatch(r"\[\d+\][:.,]?", t))
+
+    pages = 0
+    for pno, page in enumerate(root.iter(W + "page"), 1):
+        ws = []
+        for w in page.iter(W + "word"):
+            t = (w.text or "").strip()
+            if t and wordish(t):
+                ws.append((float(w.get("xMin")), float(w.get("yMin")),
+                           float(w.get("xMax")), float(w.get("yMax")), t))
+        ws.sort(key=lambda b: b[1])
+        hits = []
+        for i, a in enumerate(ws):
+            area_a = (a[2] - a[0]) * (a[3] - a[1])
+            if area_a <= 0:
+                continue
+            for b in ws[i + 1:]:
+                if b[1] >= a[3]:
+                    break
+                area_b = (b[2] - b[0]) * (b[3] - b[1])
+                if area_b <= 0:
+                    continue
+                dx = min(a[2], b[2]) - max(a[0], b[0])
+                dy = min(a[3], b[3]) - max(a[1], b[1])
+                if dx <= 0 or dy <= 0:
+                    continue
+                ha, hb = a[3] - a[1], b[3] - b[1]
+                # A superscript or subscript is set smaller than the line it
+                # hangs beside, and it overlaps the line above as a matter of
+                # course. Two pieces of running text are the same size, so a
+                # marked difference in height means maths rather than a fault.
+                if min(ha, hb) / max(ha, hb) < 0.80:
+                    continue
+                if dx * dy / min(area_a, area_b) > 0.30:
+                    hits.append((a[4], b[4], round(a[0]), round(a[1])))
+        if hits:
+            pages += 1
+            print(f"  p{pno:<5d} {len(hits)} overprinted pair(s)")
+            for t1, t2, x, y in hits[:4]:
+                print(f"            '{t1}' over '{t2}'  at x={x} y={y}")
+    if not pages:
+        print("  nothing is printed on top of anything else")
+        return 0
+    print()
+    print("  Two words in one place. Render the page and look at it: this")
+    print("  is the one fault the margin can produce that the log never")
+    print("  mentions, and both texts are unreadable where it happens.")
+    return 1
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--bibliography", action="store_true",
@@ -287,6 +376,8 @@ def main() -> int:
                         help="find every ?? in the built PDF, with its page")
     parser.add_argument("--margins", action="store_true",
                         help="how full the margin column gets, and where")
+    parser.add_argument("--overprint", action="store_true",
+                        help="text printed on top of other text, with its page")
     args = parser.parse_args()
 
     if args.bibliography:
@@ -297,6 +388,9 @@ def main() -> int:
 
     if args.margins:
         return report_margins()
+
+    if args.overprint:
+        return report_overprint()
 
     if not args.overfull:
         rows = []

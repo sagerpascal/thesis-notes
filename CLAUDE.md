@@ -75,6 +75,12 @@ Gates before every commit that touches the text:
   The fix is `./build.sh clean` followed by a full build, and any measurement
   taken after content is removed should be taken on one.
 - Zero banned words and zero em dashes in thesis owned files (Section 3.10).
+- Nothing printed on top of anything else. The margin overprints rather than
+  relocating, so this is invisible in the log and in the source:
+
+  ```bash
+  uv run --no-project python scripts/check_layout.py --overprint
+  ```
 - After any trim, no number, citation key or label was lost. Compare the sets of
   numeric tokens, `\cite` keys and `\label` names between `HEAD` and the working
   file, and check every `\ref` still resolves.
@@ -219,6 +225,20 @@ row opening "There is".
 Fix these the way Section 3.1 says to fix anything: when one is flagged,
 sweep the whole thesis owned tree for its siblings. A flagged sentence is a
 sample of a habit.
+
+A second pass of 2026-11-25 went after what survives a word list and a rhythm
+sweep: vocabulary that is more precise or more elevated than the sentence
+needs, sentence constructions that are engineered rather than written, and
+idioms from outside the field. It changed $152$ sentences across $11$ files
+and removed $192$ words. `00_ADMIN/09_naturalness_pass.md` holds every
+changed passage with its reason, taken from the diff rather than retyped. Four
+of its findings are worth carrying forward as rules, because each had several
+instances: a sentence that announces a count or a verdict before delivering it
+($19$), the tacked on `, which is ...` gloss and relative clauses chained two
+deep ($17$), figurative verbs and idioms from general prose ($16$), and an
+abstract circumlocution where the plain noun exists ($15$). The pass also
+found six uses of "establishes", which Section 3.7 lists as a verb larger than
+the evidence, so that word is worth a grep of its own.
 
 ### 3.5 Terms and definitions
 
@@ -983,12 +1003,31 @@ cannot rejoin `\ts` and `@sidecitefalse` after tcolorbox has tokenised the key
 value. The work still gets its margin note at its first mention in the
 chapter's running text.
 
+A citation on a chapter's opening page does not, and that rule was missing
+until 2026-11-17. Giving `publicationbasis` the switch fixed the five paper
+backed chapters and left the two frame chapters, where the same collision
+comes from an ordinary citation in the first paragraph instead. The
+introduction's note printed across the margin contents line for section 1.3
+and the background's across the line for 2.5, and both texts were
+unreadable. `\margintoc` now records the page it was set on through the aux
+file, and `\ts@decide` drops the note there. The work is not marked as seen,
+so it still reaches the margin at its next mention in the chapter.
+
 This is the failure mode to look for after any change to the margin, and the
-log does not report it. Render the five chapter openings and look at them:
+log does not report it. It is not visible in the source either, so the check
+is geometric and reads the output:
 
 ```bash
-pdftoppm -png -r 110 -f 45 -l 45 main.pdf /tmp/chapter-opening
+uv run --no-project python scripts/check_layout.py --overprint
 ```
+
+It reports every pair of words whose boxes occupy the same place on a page.
+Maths overlaps legitimately, so a pair is only reported when both tokens are
+running text of the same size, which leaves accents on their symbols and
+stacked sub and superscripts out. The expected answer is that nothing is
+printed on top of anything else. Running it against the build of `b1a77e1`,
+which still has the defect, reports pages 25 and 31, and that is the
+regression test to repeat if the filter is ever loosened.
 
 A work already introduced in this chapter does not. Of the 588 single key
 citations only 276 are a work's first mention in its chapter, and at 276 five
@@ -1046,6 +1085,11 @@ The one todo list for this repository. It holds only what is still open. When
 something is done, delete its entry rather than marking it done, so the list
 stays short enough to read every session. Anything that has become permanent
 knowledge belongs in the sections above, not here.
+
+`00_ADMIN/08_remaining_work.md` carries the same items in the order they have
+to be done, says which of them need the author and which need a manuscript,
+and states what done means. Keep the two in step: an item deleted here is
+deleted there.
 
 The thesis builds: 231 pages, zero LaTeX errors, zero overfull hboxes, zero
 duplicate labels, a bibliography of 204 works every one of which is cited, and

@@ -399,16 +399,54 @@
 \newcommand{\ts@markseen}[1]{%
   \expandafter\gdef\csname ts@seen@\thechapter @#1\endcsname{}}
 
+% A chapter's opening page has no free margin. \margintoc has taken that
+% column for the chapter's own contents list, and marginnote does not
+% relocate, so a citation in the opening paragraphs prints its note across a
+% contents line and both texts become unreadable. Nothing in the log says so.
+%
+% The publication header box had this collision and was given
+% \thesisnosidecite on 2026-11-16. That covered the five paper backed
+% chapters and left the two frame chapters, where the collision comes from an
+% ordinary citation in the first paragraph instead: on 2026-11-17 the
+% introduction's note sat on the contents line for section 1.3 and the
+% background's on the line for 2.5.
+%
+% \margintoc now records the page it was set on, and a citation on that page
+% keeps its bracket in the text and loses its note. The work is not marked as
+% seen, so it still reaches the margin at its next mention in the chapter.
+% The page is recorded through the aux file, so it is right from the second
+% pass onwards and build.sh runs three.
+\newcommand{\ts@mtocpage}[2]{%
+  \expandafter\gdef\csname ts@mtocpage@#1\endcsname{#2}}
+
+\newif\ifts@ontocpage
+\newcommand{\ts@checktocpage}{%
+  \ts@ontocpagefalse
+  \@ifundefined{ts@mtocpage@\thechapter}{}{%
+    \ifnum\value{page}=\csname ts@mtocpage@\thechapter\endcsname\relax
+      \ts@ontocpagetrue
+    \fi
+  }%
+}
+
+\AddToHook{cmd/margintoc/before}{%
+  \protected@write\@auxout{}{%
+    \string\ts@mtocpage{\thechapter}{\the\value{page}}}%
+}
+
 \newcommand{\ts@decide}[1]{%
   \ts@usesidefalse
   \ifts@sidecite
     \ifts@margfree
       \ifts@parfree
-        \in@{,}{#1}%
-        \ifin@\else
-          \@ifundefined{ts@seen@\thechapter @#1}{%
-            \ts@usesidetrue \ts@markseen{#1}\ts@parfreefalse
-          }{}%
+        \ts@checktocpage
+        \ifts@ontocpage\else
+          \in@{,}{#1}%
+          \ifin@\else
+            \@ifundefined{ts@seen@\thechapter @#1}{%
+              \ts@usesidetrue \ts@markseen{#1}\ts@parfreefalse
+            }{}%
+          \fi
         \fi
       \fi
     \fi
